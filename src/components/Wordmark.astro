@@ -1,0 +1,17 @@
+---
+// Text wordmark modeled on the East Avenue Law logo (serif caps, brass "LAW"
+// between hairlines). Drawn in HTML so it stays sharp and fits the white header.
+interface Props { tone?: 'dark' | 'light'; class?: string }
+const { tone = 'dark', class: cls = '' } = Astro.props;
+const main = tone === 'dark' ? 'text-ink' : 'text-white';
+const accent = tone === 'dark' ? 'text-brass' : 'text-brass-light';
+const line = tone === 'dark' ? 'bg-brass' : 'bg-brass-light';
+---
+<span class={`inline-flex flex-col items-center leading-none ${cls}`}>
+  <span class={`font-serif ${main}`} style="font-size:1.7rem;letter-spacing:0.14em;font-variant-caps:small-caps;">East Avenue</span>
+  <span class="mt-1.5 flex w-full items-center gap-3">
+    <span class={`h-px flex-1 ${line}`}></span>
+    <span class={`font-serif ${accent}`} style="font-size:0.85rem;letter-spacing:0.42em;padding-left:0.42em;">LAW</span>
+    <span class={`h-px flex-1 ${line}`}></span>
+  </span>
+</span>

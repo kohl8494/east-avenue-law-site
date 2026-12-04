@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeTemplate from '../components/HomeTemplate.astro';
+import { home } from '../data/home';
+---
+<Layout
+  title="Idaho Business Attorney & Litigation | East Avenue Law"
+  description="Idaho business attorney providing legal counsel in commercial transactions, contracts, business litigation, intellectual property, and complex legal disputes."
+  pageName="Home"
+>
+  <HomeTemplate heroEyebrow="Business Law · Litigation · Intellectual Property" {...home} />
+</Layout>

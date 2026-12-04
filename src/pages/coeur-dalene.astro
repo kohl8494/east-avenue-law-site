@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeTemplate from '../components/HomeTemplate.astro';
+import { home } from '../data/home';
+---
+<Layout
+  title="Coeur d'Alene Business Attorney | East Avenue Law"
+  description="Coeur d'Alene business attorney advising on commercial transactions, contracts, business disputes, litigation, and intellectual property throughout North Idaho."
+  pageName="Coeur d'Alene"
+  office="coeur-dalene"
+>
+  <HomeTemplate heroEyebrow="Coeur d’Alene · North Idaho" {...home} />
+</Layout>

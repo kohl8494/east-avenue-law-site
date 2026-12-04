@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeTemplate from '../components/HomeTemplate.astro';
+import { home } from '../data/home';
+// Note: on the WordPress page the "Civil Litigation" and "Business Law" headings sat over
+// each other's text. Here each paragraph is under the matching heading.
+const practiceText = {
+  litigation: [
+    'A business dispute can threaten revenue, ownership rights, and the continued operation of a company. East Avenue Law represents businesses and individuals in contract disputes, partnership and shareholder conflicts, breach of fiduciary duty claims, and other commercial litigation.',
+    'For clients throughout the Treasure Valley, John evaluates the governing agreements, available evidence, potential remedies, and financial stakes to develop a practical course of action. He represents clients through negotiation, mediation, and litigation, with an emphasis on clear advice and preparation that supports informed decisions at each stage.',
+  ],
+  business: [
+    'Sound agreements help businesses manage risk, define responsibilities, and protect the value they build. East Avenue Law assists business owners in Meridian, Boise, Nampa, and Caldwell with drafting and negotiating commercial contracts, forming and structuring business entities, and addressing the legal demands of ongoing operations.',
+    'John advises on business acquisitions and sales, ownership and operating agreements, corporate governance, and outside general counsel matters. His approach connects the terms of each transaction to the client’s business objectives, with attention to obligations, potential liabilities, and the consequences if the relationship breaks down.',
+  ],
+  ip: [
+    'A company’s name, creative work, confidential information, and proprietary materials can be central to its competitive position. East Avenue Law helps Meridian and Boise businesses protect and enforce trademark, copyright, and trade secret rights, and respond to allegations of infringement or misuse.',
+    'John advises on intellectual property ownership, licensing, confidentiality agreements, and related contract provisions. When disputes arise, he assesses the rights at issue and pursues a response suited to the client’s commercial interests, whether through negotiation or litigation.',
+  ],
+};
+---
+<Layout
+  title="Boise Business Attorney & Litigation | East Avenue Law"
+  description="Boise business attorney advising on commercial transactions, contracts, business disputes, litigation, and intellectual property matters throughout Idaho."
+  pageName="Boise / Meridian"
+  office="boise"
+>
+  <HomeTemplate
+    heroEyebrow="Boise · Meridian · Treasure Valley"
+    heroTitle={home.heroTitle}
+    heroText="East Avenue Law represents businesses, entrepreneurs, and individuals in Meridian, Boise, and throughout the Treasure Valley."
+    practiceText={practiceText}
+    aboutText={[
+      'East Avenue Law represents businesses, entrepreneurs, and individuals in Meridian, Boise, and throughout the Treasure Valley. Attorney John M. Kohl III advises clients on commercial contracts, business purchases and sales, corporate governance, and intellectual property, and represents them in business disputes and civil litigation.',
+    ]}
+    local={{
+      title: 'Serving Meridian, Boise & the Treasure Valley',
+      text: 'East Avenue Law serves clients in Meridian, Boise, Eagle, Garden City, Kuna, Nampa, Caldwell, and surrounding communities. Virtual consultations allow business owners to discuss legal matters efficiently without unnecessary travel. Contact the firm to discuss consultation options and arrange an in-person meeting.',
+    }}
+  />
+</Layout>

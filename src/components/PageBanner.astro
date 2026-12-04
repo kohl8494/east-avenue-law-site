@@ -1,0 +1,14 @@
+---
+interface Props { eyebrow?: string; title: string; numeral?: string }
+const { eyebrow, title, numeral } = Astro.props;
+---
+<section class="relative overflow-hidden bg-stone">
+  {numeral && (
+    <span aria-hidden="true" class="pointer-events-none absolute -bottom-10 right-4 select-none font-serif text-[12rem] leading-none text-ink/[0.05] md:right-16 md:text-[18rem]">{numeral}</span>
+  )}
+  <div class="relative mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24">
+    {eyebrow && <p class="label mb-5 text-brass">{eyebrow}</p>}
+    <h1 class="max-w-3xl text-[2.6rem] md:text-[3.6rem]">{title}</h1>
+    <span class="rule mt-8"></span>
+  </div>
+</section>

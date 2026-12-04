@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeTemplate from '../components/HomeTemplate.astro';
+import { home } from '../data/home';
+// TODO(confirm): WordPress used the homepage title here, and its description listed "tax law".
+// Both changed: a Ketchum-specific title, and "tax law" dropped from the description.
+---
+<Layout
+  title="Ketchum & Sun Valley Business Attorney | East Avenue Law"
+  description="Ketchum and Sun Valley business attorney advising on commercial transactions, contracts, business litigation, and intellectual property matters."
+  pageName="Ketchum / Sun Valley"
+  office="sun-valley"
+>
+  <HomeTemplate heroEyebrow="Ketchum · Sun Valley · Wood River Valley" {...home} />
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+---
+<Layout title="Page not found | East Avenue Law" description="The page you were looking for could not be found." noindex>
+  <PageBanner eyebrow="404" title="This page could not be found" />
+  <section class="mx-auto max-w-[1240px] px-5 py-16 md:px-8">
+    <p class="mb-8">The page may have moved. Try the homepage or contact the firm.</p>
+    <a href="/" class="btn">Return home</a>
+  </section>
+</Layout>

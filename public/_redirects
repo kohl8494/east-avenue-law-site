@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects: old WordPress/Yoast URLs -> new site.
+/sitemap_index.xml   /sitemap-index.xml  301
+/page-sitemap.xml    /sitemap-index.xml  301
+/wp-sitemap.xml      /sitemap-index.xml  301
+/testimonials-category-sitemap.xml  /sitemap-index.xml  301
+/testimonials-category/*  /  301

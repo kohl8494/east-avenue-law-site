@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ContactCta from '../components/ContactCta.astro';
+import portrait from '../assets/john-about.jpg';
+import stearman from '../assets/stearman.webp';
+
+const education = [
+  'New York University School of Law, LL.M.',
+  'The George Washington University Law School, J.D.',
+];
+const admissions = [
+  'Idaho',
+  'United States District Court for the District of Idaho',
+  'Washington',
+  'New York',
+  'District of Columbia',
+  'United States Tax Court',
+];
+const experience = [
+  'Sycamore Partners’ take private of Walgreens',
+  'Hershey Company’s acquisition of Dot’s Pretzels',
+  'Brookfield Capital Partners’ purchase of DexKo Global Inc. (Dexter Axle Company)',
+  'Apollo’s take private of Univar Inc.',
+  'Bonaccord Capital Partners’ minority investment in VGM Partners',
+];
+const practice = ['Contract', 'Business Disputes', 'Intellectual Property', 'General Counsel'];
+---
+<Layout
+  title="About John M. Kohl III | East Avenue Law"
+  description="Learn about East Avenue Law, an Idaho law firm providing experienced legal counsel in business transactions, commercial litigation, and intellectual property."
+  pageName="About"
+>
+  <section class="bg-stone">
+    <div class="mx-auto grid max-w-[1240px] items-end gap-12 px-5 pt-16 md:grid-cols-[1.3fr_1fr] md:gap-16 md:px-8 md:pt-20">
+      <div class="pb-12 md:pb-20">
+        <p class="label mb-5 text-brass">Founder</p>
+        <h1 class="text-[2.8rem] md:text-[3.8rem]">John M. Kohl III</h1>
+        <span class="rule mt-7 mb-8"></span>
+        <p class="max-w-xl text-[1.45rem] leading-snug text-ink md:text-[1.65rem]">John combines big-firm transactional experience with the judgment and personal attention of a boutique practice.</p>
+      </div>
+      <Image src={portrait} alt="John M. Kohl III" widths={[480, 900]} sizes="(min-width: 768px) 440px, 100vw" loading="eager" class="aspect-[4/5] w-full object-cover object-top md:max-w-[440px] md:justify-self-end" />
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1240px] gap-14 px-5 py-20 md:grid-cols-[1.6fr_1fr] md:gap-20 md:px-8 md:py-24">
+    <div class="space-y-6">
+      <p class="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-ink">John began his legal career in New York City, where he worked in mergers and acquisitions and complex corporate transactions. His work involved acquisitions and dispositions of public and private companies, take-private transactions, private equity investments, and sophisticated corporate restructurings. After developing that technical foundation in one of the world’s leading legal and financial markets, John relocated to Sun Valley, Idaho, and founded his own practice.</p>
+      <p>That experience informs every aspect of his work today. John brings a transactional lawyer’s understanding of business structure, incentives, capital, and risk to litigation and dispute resolution, allowing him to see beyond the immediate dispute and develop strategies with the client’s broader business objectives in mind.</p>
+      <p>East Avenue Law was built around a simple premise: sophisticated legal representation should be accessible, efficient, and personal. John embraces virtual practice as a way to provide clients with greater flexibility without compromising the attorney-client relationship. Clients are welcome to meet with him personally in Sun Valley or work with him remotely from anywhere in the region.</p>
+      <p>An avid aviator, John also takes advantage of private aviation to serve clients throughout Idaho and Washington. This allows East Avenue Law to maintain the personal service of a boutique firm while serving clients across a broad geographic area.</p>
+      <figure class="pt-6">
+        <Image src={stearman} alt="John M. Kohl III with a Stearman biplane" widths={[600, 1100]} sizes="(min-width: 768px) 640px, 100vw" class="aspect-[4/3] w-full object-cover" />
+      </figure>
+    </div>
+
+    <aside class="space-y-10 md:border-l md:border-line md:pl-12">
+      <div>
+        <p class="label mb-4 text-brass">Education</p>
+        <ul class="space-y-2">{education.map((e) => <li class="text-ink">{e}</li>)}</ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-brass">Admissions</p>
+        <ul class="space-y-1.5">{admissions.map((e) => <li>{e}</li>)}</ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-brass">Selected Experience</p>
+        <p class="mb-3 text-ink">PricewaterhouseCoopers</p>
+        <ul class="space-y-3 text-[1.05rem]">{experience.map((e) => <li class="border-l border-brass/60 pl-4">Experience with {e}</li>)}</ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-brass">Practice Areas</p>
+        <ul class="space-y-1.5">{practice.map((e) => <li>{e}</li>)}</ul>
+      </div>
+    </aside>
+  </section>
+
+  <ContactCta />
+</Layout>

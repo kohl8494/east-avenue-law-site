@@ -1,0 +1,57 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site, nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isActive = (href: string) => path === href;
+---
+<header class="relative z-30 bg-white">
+  <div class="bg-ink text-white/85">
+    <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-2 md:px-8">
+      <p class="label hidden !text-[0.68rem] sm:block">Sun Valley &middot; Boise &middot; Coeur d’Alene</p>
+      <div class="label flex gap-6 !text-[0.68rem]">
+        <a href={site.phoneHref} class="hover:text-brass-light">{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="hidden hover:text-brass-light sm:inline">{site.email}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-b border-line">
+    <div class="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 md:px-8 md:py-6">
+      <a href="/" aria-label="East Avenue Law, home"><Wordmark /></a>
+
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-9">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  'label border-b pb-1 text-ink transition-colors hover:border-brass',
+                  isActive(item.href) ? 'border-brass' : 'border-transparent',
+                ]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <details class="group lg:hidden">
+        <summary class="label flex cursor-pointer list-none items-center gap-2 text-ink [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path class="group-open:hidden" d="M3 7h18M3 12h18M3 17h18" />
+            <path class="hidden group-open:block" d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </summary>
+        <nav aria-label="Mobile" class="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg">
+          <ul class="mx-auto max-w-[1240px] divide-y divide-line px-5">
+            {nav.map((item) => (
+              <li><a href={item.href} class="label block py-4 text-ink">{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,42 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site, offices, practiceAreas, advertisingNotice } from '../data/site';
+---
+<footer class="bg-ink-deep text-white/75">
+  <div class="mx-auto grid max-w-[1240px] gap-12 px-5 py-16 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
+    <div>
+      <Wordmark tone="light" />
+      <p class="mt-6 max-w-xs text-[1.05rem] leading-relaxed">{site.tagline}</p>
+      <div class="mt-6 space-y-1 text-[1.05rem]">
+        <a href={site.phoneHref} class="block text-white hover:text-brass-light">{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="block hover:text-brass-light">{site.email}</a>
+        <p>{site.hours}</p>
+      </div>
+    </div>
+    <div>
+      <p class="label mb-5 text-brass-light">Offices</p>
+      <ul class="space-y-4 text-[1.05rem]">
+        {offices.map((o) => (
+          <li>
+            <a href={o.href} class="text-white hover:text-brass-light">{o.name}</a>
+            <span class="block text-white/60">{o.address}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="label mb-5 text-brass-light">Practice</p>
+      <ul class="space-y-2 text-[1.05rem]">
+        {practiceAreas.map((p) => <li><a href={p.href} class="hover:text-brass-light">{p.title}</a></li>)}
+        <li><a href="/about/" class="hover:text-brass-light">About John M. Kohl III</a></li>
+        <li><a href="/contact/" class="hover:text-brass-light">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-[1240px] space-y-2 px-5 py-8 text-[0.85rem] leading-relaxed text-white/50 md:px-8">
+      {advertisingNotice.map((p) => <p>{p}</p>)}
+      <p class="label pt-3 !text-[0.66rem] text-white/45">&copy; {site.copyrightYear} {site.name}</p>
+    </div>
+  </div>
+</footer>
