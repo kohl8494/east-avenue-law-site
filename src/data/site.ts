@@ -15,9 +15,10 @@ export const site = {
   // Contact form (Formspree). Paste the form ID from formspree.io, e.g. 'xyzabcde'.
   // Empty = form not connected yet (the page shows phone/email instead).
   formspreeId: 'mzegpvol',
-  // DRAFT, adapted from the kohl.law notice. Needs attorney review before launch.
+  // DRAFT, adapted from the kohl.law notice. Rule 1.18 sentence added at John's request (2026-12-04).
   contactNotice: [
     'Submitting this form does not create an attorney-client relationship with East Avenue Law. The firm will represent you only if we both sign a written engagement agreement.',
+    'Information you send through this form will not be treated as confidential and will not prevent East Avenue Law from representing anyone else, including someone whose interests are adverse to yours.',
     'Please provide only your contact information and a brief, general description of the help you’re seeking. Do not include confidential or sensitive information or send documents through this form.',
     'If you have a filing deadline, hearing date, or other urgent matter, please seek legal assistance promptly. Do not wait for a response to this form.',
   ].join('\n\n'),
@@ -41,16 +42,19 @@ export const offices = [
   {
     key: 'sun-valley', name: 'Ketchum / Sun Valley', href: '/ketchum/',
     address: '220 East Avenue #171, Ketchum, Idaho 83340',
+    byAppointment: false,
     street: '220 East Avenue #171', city: 'Ketchum', postalCode: '83340',
   },
   {
     key: 'boise', name: 'Boise / Meridian', href: '/boise-business-attorney/',
     address: '1120 S. Rackham Way, Meridian, Idaho 83642',
+    byAppointment: true,
     street: '1120 S. Rackham Way', city: 'Meridian', postalCode: '83642',
   },
   {
     key: 'coeur-dalene', name: "Coeur d'Alene", href: '/coeur-dalene/',
     address: "1801 N 3rd St, Coeur d'Alene, Idaho 83814",
+    byAppointment: true,
     street: '1801 N 3rd St', city: "Coeur d'Alene", postalCode: '83814',
   },
 ] as const;
