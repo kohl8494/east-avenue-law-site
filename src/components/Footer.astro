@@ -20,6 +20,7 @@ import { site, offices, practiceAreas, advertisingNotice } from '../data/site';
           <li>
             <a href={o.href} class="text-white hover:text-brass-light">{o.name}</a>
             <span class="block text-white/60">{o.address}</span>
+            {o.byAppointment && <span class="block text-white/60 italic">By appointment</span>}
           </li>
         ))}
       </ul>

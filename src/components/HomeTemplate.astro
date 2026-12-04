@@ -125,6 +125,7 @@ const mapQuery = mapLoc ? encodeURIComponent(`${mapLoc.address}`) : '';
         <p class="label mb-4 text-brass">Location</p>
         <h2 class="text-[2rem] md:text-[2.4rem]">{mapLoc.name}</h2>
         <p class="mt-4 text-[1.15rem] text-muted">{mapLoc.address}</p>
+        {mapLoc.byAppointment && <p class="mt-1 text-[1.15rem] italic text-muted">By appointment</p>}
         <p class="mt-4 text-[1.15rem]"><a href={`tel:${site.phoneSchema}`} class="text-ink hover:text-brass">{site.phone}</a></p>
         <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener" class="btn mt-8">Get directions <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -151,6 +152,7 @@ const mapQuery = mapLoc ? encodeURIComponent(`${mapLoc.address}`) : '';
       <a href={o.href} class="group border-t border-ink pt-6">
         <h3 class="text-[1.55rem] group-hover:text-brass">{o.name}</h3>
         <p class="mt-2 text-muted">{o.address}</p>
+        {o.byAppointment && <p class="mt-1 italic text-muted">By appointment</p>}
       </a>
     ))}
   </div>

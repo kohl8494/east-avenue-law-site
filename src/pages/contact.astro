@@ -43,14 +43,14 @@ const field = 'w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 t
           <label class="sr-only" for="tel">Telephone</label>
           <input id="tel" name="tel" type="tel" placeholder="Telephone" autocomplete="tel" class={field} />
         </div>
-        <label class="sr-only" for="message">Message</label>
-        <textarea id="message" name="message" rows="6" placeholder="How can we help?" required class={field}></textarea>
-
         {noticeParagraphs.length > 0 && (
           <div class="space-y-2 text-[0.92rem] leading-relaxed text-muted">
             {noticeParagraphs.map((p) => <p>{p}</p>)}
           </div>
         )}
+
+        <label class="sr-only" for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="How can we help?" required class={field}></textarea>
 
         <button type="submit" disabled={!formEndpoint} class="btn w-fit disabled:cursor-not-allowed disabled:opacity-50">Send</button>
         <p id="form-status" class="hidden text-sm" role="status" aria-live="polite"></p>
@@ -67,7 +67,7 @@ const field = 'w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 t
       <div>
         <p class="label mb-4 text-brass">Locations</p>
         <ul class="space-y-4">
-          {offices.map((o) => <li><span class="text-ink">{o.name}</span><span class="block text-muted">{o.address}</span></li>)}
+          {offices.map((o) => <li><span class="text-ink">{o.name}</span><span class="block text-muted">{o.address}</span>{o.byAppointment && <span class="block text-muted italic">By appointment</span>}</li>)}
         </ul>
       </div>
       <div>
