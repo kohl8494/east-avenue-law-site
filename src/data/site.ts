@@ -14,7 +14,7 @@ export const site = {
   copyrightYear: 2018,
   // Contact form (Formspree). Paste the form ID from formspree.io, e.g. 'xyzabcde'.
   // Empty = form not connected yet (the page shows phone/email instead).
-  formspreeId: '',
+  formspreeId: 'mzegpvol',
   // DRAFT, adapted from the kohl.law notice. Needs attorney review before launch.
   contactNotice: [
     'Submitting this form does not create an attorney-client relationship with East Avenue Law. The firm will represent you only if we both sign a written engagement agreement.',
