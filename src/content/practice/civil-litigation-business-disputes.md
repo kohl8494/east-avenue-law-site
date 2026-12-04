@@ -2,9 +2,9 @@
 title: Civil Litigation & Business Disputes
 # TODO(confirm): the WordPress title was the slug "business-litigation-civil-disputes-east-avenue-law"; this is a readable replacement.
 seoTitle: Idaho Business Litigation Attorney | East Avenue Law
-description: Idaho business litigation attorney handling contract disputes, partnership conflicts, commercial litigation, fraud claims, and complex civil disputes.
+description: Idaho business litigation attorney handling contract disputes, partnership conflicts, commercial litigation, fraud claims, and other civil disputes.
 numeral: I
-lede: East Avenue Law represents businesses and individuals in complex civil litigation, commercial disputes, and contested business matters. The firm’s litigation practice combines rigorous legal analysis with decisive advocacy to enforce contractual rights, pursue meaningful remedies, and secure results that matter.
+lede: East Avenue Law represents businesses and individuals in civil litigation, commercial disputes, and contested business matters. The firm’s litigation practice combines rigorous legal analysis with decisive advocacy to enforce contractual rights, pursue meaningful remedies, and secure results that matter.
 image: ../../assets/john-litigation.png
 imageAlt: John M. Kohl III
 order: 1
