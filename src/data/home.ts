@@ -9,6 +9,6 @@ export const home = {
   aboutText: [
     'John M. Kohl III is the founder of East Avenue Law, a boutique law firm focused on business litigation, commercial transactions, and intellectual property.',
     'John began his career in New York City, where he worked on complex mergers and acquisitions, public company take-private transactions, private equity acquisitions and divestitures, and corporate restructurings. His sophisticated transactional background informs a practical, strategic approach to business disputes, contract negotiations, and commercial litigation.',
-    'Based in Sun Valley, Idaho, John provides personalized legal representation to businesses and individuals throughout Idaho and Washington, providing the accessibility and direct attention of a boutique law practice.',
+    'Based in Sun Valley, Idaho, John provides personalized legal representation to businesses and individuals throughout Idaho and Washington, with the accessibility and direct attention of a boutique law practice.',
   ],
 };
