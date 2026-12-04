@@ -5,7 +5,7 @@ export const home = {
   heroTitle: 'Counsel and advocacy for businesses.',
   // Firm description chosen by John 2026-12-04.
   heroText:
-    'A boutique law firm focused on business litigation, commercial transactions, and intellectual property, backed by big-firm transactional experience.',
+    'A boutique law firm focused on business litigation, commercial transactions, and intellectual property.',
   aboutText: [
     'John M. Kohl III is the founder of East Avenue Law, a boutique law firm focused on business litigation, commercial transactions, and intellectual property.',
     'John began his legal career in New York City, working on complex mergers and acquisitions, public company take-private transactions, private equity acquisitions and divestitures, and corporate restructurings. His sophisticated transactional background informs a practical, strategic approach to business disputes, contract negotiations, and commercial litigation.',
