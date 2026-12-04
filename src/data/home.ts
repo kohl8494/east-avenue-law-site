@@ -1,8 +1,8 @@
 // Shared homepage wording (also used by the Ketchum and Coeur d'Alene pages,
 // which repeat the homepage text on the WordPress site).
 export const home = {
-  // TODO(confirm): headline uses the firm's existing line "Sophisticated Legal Counsel. Practical Business Judgment."
-  heroTitle: 'Sophisticated legal counsel. Practical business judgment.',
+  // Chosen by John 2026-12-04.
+  heroTitle: 'Counsel and advocacy for Idaho businesses.',
   // TODO(confirm): hero sentence adapted from the existing About text.
   heroText:
     'An Idaho law firm focused on business transactions, commercial litigation, and intellectual property, combining big-firm transactional experience with the direct attention of a boutique practice.',
