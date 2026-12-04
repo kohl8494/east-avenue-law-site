@@ -76,7 +76,7 @@ export const practiceAreas = [
     short: 'Civil Litigation',
     href: '/civil-litigation-business-disputes/',
     summary:
-      'Representing businesses and individuals in contract disputes, partnership and shareholder conflicts, breach of fiduciary duty claims, business torts, and other commercial litigation, combining rigorous legal analysis with decisive advocacy to enforce contractual rights, and achieve favorable outcomes through negotiation, mediation, and litigation.',
+      'Representing businesses and individuals in contract disputes, partnership and shareholder conflicts, breach of fiduciary duty claims, business torts, and other commercial litigation, combining rigorous legal analysis with decisive advocacy to enforce contractual rights, and pursue favorable outcomes through negotiation, mediation, and litigation.',
   },
   {
     key: 'business',
