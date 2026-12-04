@@ -42,7 +42,7 @@ export const offices = [
   {
     key: 'sun-valley', name: 'Ketchum / Sun Valley', href: '/ketchum/',
     address: '220 East Avenue #171, Ketchum, Idaho 83340',
-    byAppointment: false,
+    byAppointment: true,
     street: '220 East Avenue #171', city: 'Ketchum', postalCode: '83340',
   },
   {
