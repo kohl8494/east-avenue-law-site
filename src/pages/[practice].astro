@@ -21,7 +21,7 @@ const others = practiceAreas.filter((p) => p.href !== `/${page.id}/`);
   <section class="mx-auto grid max-w-[1240px] gap-12 px-5 py-16 md:grid-cols-[1.5fr_1fr] md:gap-16 md:px-8 md:py-24">
     <p class="text-[1.45rem] leading-[1.55] text-ink md:text-[1.7rem]">{d.lede}</p>
     <div class="relative">
-      <Image src={d.image} alt={d.imageAlt} widths={[480, 760]} sizes="(min-width: 768px) 420px, 100vw" class="aspect-[4/5] w-full object-cover grayscale-[15%]" />
+      <Image quality={90} src={d.image} alt={d.imageAlt} widths={[480, 860]} sizes="(min-width: 768px) 420px, 100vw" class="aspect-[4/5] w-full object-cover grayscale-[15%]" />
       <span aria-hidden="true" class="absolute -bottom-4 -left-4 -z-10 h-full w-full border border-brass"></span>
     </div>
   </section>
