@@ -30,4 +30,4 @@ See also @AGENTS.md (Astro's own agent notes).
 ## Open items before launch
 - Contact form: create a Formspree form for eastavenue.law and put its ID in `site.formspreeId`.
 - Attorney review: contact-form notice and footer advertising notice are DRAFTS adapted from kohl.law.
-- Confirm: copyright year (2018, as on WordPress), the hero sentence, and the changed page titles. Tagline "Counsel and advocacy for Idaho businesses." chosen by John (2026-12-04).
+- Confirm: copyright year (2018, as on WordPress), the hero sentence, and the changed page titles. Tagline "Counsel and advocacy for businesses." chosen by John (2026-12-04).

@@ -4,7 +4,7 @@ export const site = {
   name: 'East Avenue Law',
   attorney: 'John M. Kohl III',
   url: 'https://eastavenue.law',
-  tagline: 'Counsel and advocacy for Idaho businesses.',
+  tagline: 'Counsel and advocacy for businesses.',
   phone: '(208) 910-2377',
   phoneHref: 'tel:+12089102377',
   phoneSchema: '+1-208-910-2377',

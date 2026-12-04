@@ -2,7 +2,7 @@
 // which repeat the homepage text on the WordPress site).
 export const home = {
   // Chosen by John 2026-12-04.
-  heroTitle: 'Counsel and advocacy for Idaho businesses.',
+  heroTitle: 'Counsel and advocacy for businesses.',
   // TODO(confirm): hero sentence adapted from the existing About text.
   heroText:
     'An Idaho law firm focused on business transactions, commercial litigation, and intellectual property, combining big-firm transactional experience with the direct attention of a boutique practice.',
