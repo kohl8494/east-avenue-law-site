@@ -1,0 +1,5 @@
+# Cloudflare Pages headers.
+# Keep the *.pages.dev preview address out of search results so Google only
+# indexes eastavenue.law.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

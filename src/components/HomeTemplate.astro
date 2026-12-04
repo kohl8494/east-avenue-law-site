@@ -1,0 +1,129 @@
+---
+// Shared layout for the homepage and the city pages (/ketchum/, /coeur-dalene/,
+// /boise-business-attorney/). Pages pass their own wording where it differs.
+import { Image } from 'astro:assets';
+import hero from '../assets/hero-library.webp';
+import portrait from '../assets/john-portrait.png';
+import signature from '../assets/signature.png';
+import ContactCta from './ContactCta.astro';
+import { practiceAreas, offices, site } from '../data/site';
+
+interface Props {
+  /** Small label above the hero headline, e.g. "Boise · Meridian · Treasure Valley" */
+  heroEyebrow: string;
+  heroTitle: string;
+  heroText: string;
+  /** Per-practice paragraphs (keyed by practice key); defaults to the standard summaries */
+  practiceText?: Partial<Record<(typeof practiceAreas)[number]['key'], string[]>>;
+  aboutText: string[];
+  /** Optional local section (city pages) */
+  local?: { title: string; text: string };
+}
+const { heroEyebrow, heroTitle, heroText, practiceText = {}, aboutText, local } = Astro.props;
+---
+<!-- Hero: full-bleed photo with a dark text panel (left) -->
+<section class="relative isolate overflow-hidden bg-charcoal">
+  <Image
+    src={hero}
+    alt="John M. Kohl III in a law library"
+    widths={[900, 1400, 2200]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="aspect-[4/3] w-full object-cover object-[72%_center] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full"
+  />
+  <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-charcoal/40 via-charcoal/20 to-transparent md:block"></div>
+  <div class="mx-auto flex max-w-[1240px] px-5 pb-16 md:min-h-[640px] md:items-center md:px-8 md:py-24">
+    <div class="relative -mt-16 max-w-[560px] border-l-2 border-brass bg-charcoal/95 p-8 backdrop-blur-[2px] md:mt-0 md:bg-charcoal/85 md:p-11">
+      <p class="label mb-5 text-brass-light">{heroEyebrow}</p>
+      <h1 class="text-[2.3rem] leading-[1.12] !text-white md:text-[3.1rem]">{heroTitle}</h1>
+      <p class="mt-5 text-[1.15rem] leading-relaxed text-white/80">{heroText}</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/contact/" class="btn-light">Schedule a consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statement card overlapping a stone band -->
+<section class="relative bg-stone">
+  <div class="mx-auto max-w-[1240px] px-5 md:px-8">
+    <div class="relative -top-10 bg-white px-8 py-10 shadow-[0_20px_50px_-30px_rgba(15,29,56,0.45)] md:-top-14 md:px-14 md:py-12">
+      <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p class="text-[1.45rem] leading-snug text-ink md:text-[1.75rem]">“Legal Excellence.” As a boutique, we deliver refined services to clients that matter.</p>
+          <span class="rule-wide mt-6 max-w-md"></span>
+        </div>
+        <a href={site.phoneHref} class="label whitespace-nowrap text-ink hover:text-brass">Call us now &nbsp;<span class="font-serif text-[1.5rem] normal-case tracking-normal">{site.phone}</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Practice areas -->
+  <div class="mx-auto max-w-[1240px] px-5 pb-20 md:px-8 md:pb-28">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="label mb-4 text-brass">Practice</p>
+        <h2 class="text-[2.3rem] md:text-[2.8rem]">How we help</h2>
+      </div>
+    </div>
+    <div class="grid gap-px bg-line md:grid-cols-3">
+      {practiceAreas.map((p) => (
+        <a href={p.href} class="group flex flex-col bg-white p-8 transition-colors hover:bg-ink md:p-10">
+          <span class="font-serif text-[1.4rem] text-brass group-hover:text-brass-light">{p.numeral}</span>
+          <h3 class="mt-6 text-[1.7rem] group-hover:!text-white">{p.short}</h3>
+          <span class="rule mt-5"></span>
+          <div class="mt-5 flex-1 space-y-4 text-[1.05rem] leading-relaxed group-hover:text-white/80">
+            {(practiceText[p.key] ?? [p.summary]).map((t) => <p>{t}</p>)}
+          </div>
+          <span class="label mt-8 text-ink group-hover:text-brass-light">Learn more <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="mx-auto grid max-w-[1240px] items-center gap-14 px-5 py-20 md:grid-cols-[1fr_1.25fr] md:gap-20 md:px-8 md:py-28">
+  <div class="relative mx-auto w-full max-w-[460px]">
+    <Image src={portrait} alt="John M. Kohl III" widths={[460, 920]} sizes="(min-width: 768px) 460px, 100vw" class="aspect-[4/5] w-full object-cover" />
+    <span aria-hidden="true" class="absolute -right-4 -top-4 -z-10 h-full w-full border border-brass"></span>
+  </div>
+  <div>
+    <p class="label mb-4 text-brass">The Founder</p>
+    <h2 class="text-[2.3rem] md:text-[2.8rem]">John M. Kohl III</h2>
+    <span class="rule mt-6 mb-8"></span>
+    <div class="space-y-5">
+      {aboutText.map((t) => <p>{t}</p>)}
+    </div>
+    <div class="mt-10 flex flex-wrap items-center gap-8">
+      <Image src={signature} alt="Signature of John M. Kohl III" widths={[320, 640]} sizes="220px" class="h-auto w-[200px] opacity-80" />
+      <a href="/about/" class="btn">About John <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+{local && (
+  <section class="border-y border-line bg-stone">
+    <div class="mx-auto grid max-w-[1240px] gap-8 px-5 py-16 md:grid-cols-[1fr_1.6fr] md:px-8 md:py-20">
+      <h2 class="text-[2rem] md:text-[2.4rem]">{local.title}</h2>
+      <p class="text-[1.15rem]">{local.text}</p>
+    </div>
+  </section>
+)}
+
+<!-- Offices -->
+<section class="mx-auto max-w-[1240px] px-5 py-20 md:px-8 md:py-24">
+  <p class="label mb-4 text-brass">Offices</p>
+  <h2 class="mb-12 text-[2.3rem] md:text-[2.8rem]">Serving clients throughout Idaho and Washington</h2>
+  <div class="grid gap-10 md:grid-cols-3">
+    {offices.map((o) => (
+      <a href={o.href} class="group border-t border-ink pt-6">
+        <h3 class="text-[1.55rem] group-hover:text-brass">{o.name}</h3>
+        <p class="mt-2 text-muted">{o.address}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<ContactCta />

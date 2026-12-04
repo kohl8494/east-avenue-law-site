@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { site, offices } from '../data/site';
+
+// Submissions go to Formspree, which emails them to the firm.
+// Set the form ID and notice text in src/data/site.ts.
+const formEndpoint = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` : '';
+const noticeParagraphs = site.contactNotice.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const locations = ['Boise, Idaho', 'Coeur d’Alene, Idaho', 'Sun Valley, Idaho', 'New York, New York'];
+const field = 'w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-ink placeholder:text-muted focus:border-brass focus:outline-none focus:ring-0';
+---
+<Layout
+  title="Contact East Avenue Law | Idaho Business Attorney"
+  description="Contact East Avenue Law to discuss your legal needs. Serving Idaho businesses and individuals in business law, commercial litigation, and intellectual property."
+  pageName="Contact"
+>
+  <PageBanner eyebrow="Contact" title="Please contact us" />
+
+  <section class="mx-auto grid max-w-[1240px] gap-16 px-5 py-16 md:grid-cols-[1.5fr_1fr] md:gap-20 md:px-8 md:py-24">
+    <div>
+      <h2 class="mb-2 text-[2rem]">We will get back to you soon</h2>
+      <p class="mb-10 text-muted">Send a brief note about how we can help, or call {site.phone}.</p>
+
+      {!formEndpoint && (
+        <p class="mb-8 border-l-2 border-brass bg-stone px-5 py-4 text-[1rem]">
+          {import.meta.env.DEV
+            ? 'Dev note: add the Formspree form ID in src/data/site.ts to connect this form.'
+            : <>Online messages aren't available right now. Please call <a href={site.phoneHref} class="underline">{site.phone}</a> or email <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</>}
+        </p>
+      )}
+
+      <form id="contact-form" action={formEndpoint || undefined} method="POST" class="grid gap-6" data-endpoint={formEndpoint}>
+        <input type="hidden" name="_subject" value="New website inquiry (eastavenue.law)" />
+        <div class="hidden" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <label class="sr-only" for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required class={field} />
+        <div class="grid gap-6 sm:grid-cols-2">
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required class={field} />
+          <label class="sr-only" for="tel">Telephone</label>
+          <input id="tel" name="tel" type="tel" placeholder="Telephone" autocomplete="tel" class={field} />
+        </div>
+        <label class="sr-only" for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="How can we help?" required class={field}></textarea>
+
+        {noticeParagraphs.length > 0 && (
+          <div class="space-y-2 text-[0.92rem] leading-relaxed text-muted">
+            {noticeParagraphs.map((p) => <p>{p}</p>)}
+          </div>
+        )}
+
+        <button type="submit" disabled={!formEndpoint} class="btn w-fit disabled:cursor-not-allowed disabled:opacity-50">Send</button>
+        <p id="form-status" class="hidden text-sm" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <aside class="space-y-10">
+      <div>
+        <p class="label mb-4 text-brass">Direct</p>
+        <a href={site.phoneHref} class="block font-serif text-[1.8rem] text-ink hover:text-brass">{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="block hover:text-brass">{site.email}</a>
+        <p class="text-muted">{site.hours}</p>
+      </div>
+      <div>
+        <p class="label mb-4 text-brass">Offices</p>
+        <ul class="space-y-4">
+          {offices.map((o) => <li><span class="text-ink">{o.name}</span><span class="block text-muted">{o.address}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-brass">Serving</p>
+        <ul class="space-y-1">{locations.map((l) => <li>{l}</li>)}</ul>
+      </div>
+    </aside>
+  </section>
+</Layout>
+
+
+<script>
+  // Send in the background so the visitor stays on the page. Without JavaScript,
+  // the form still posts normally to Formspree.
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
+  const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const endpoint = form.dataset.endpoint;
+
+  const show = (msg: string, ok: boolean) => {
+    status.textContent = msg;
+    status.className = `text-sm ${ok ? 'text-green-800' : 'text-red-800'}`;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    if (!endpoint) return;
+    e.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        show('Thank you. Your message has been sent, and we will get back to you soon.', true);
+      } else {
+        show('Sorry, your message could not be sent. Please call or email us instead.', false);
+      }
+    } catch {
+      show('Sorry, your message could not be sent. Please check your connection, or call or email us instead.', false);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send';
+    }
+  });
+</script>

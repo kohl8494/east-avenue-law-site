@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/josefin-sans/300.css";
+@import "@fontsource/josefin-sans/400.css";
+@import "@fontsource/josefin-sans/600.css";
+
+/*
+  East Avenue Law design tokens.
+  Deliberately different from kohl.law (warm paper, burgundy, Goudy):
+  crisp white and cool stone greys, deep navy ink from the East Avenue logo,
+  and a brass hairline accent. Serif text with spaced uppercase sans labels.
+*/
+@theme {
+  --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Josefin Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #0f1d38;        /* navy from the logo: headings, buttons, dark bands */
+  --color-ink-deep: #0a1428;   /* footer */
+  --color-charcoal: #22262e;   /* hero text panel, quote band */
+  --color-brass: #b08d4f;      /* hairline rules, small accents (as in the logo's "LAW") */
+  --color-brass-light: #d6bd8c;/* brass on dark backgrounds */
+  --color-stone: #f2f2ef;      /* pale section backgrounds */
+  --color-line: #dcdcd6;       /* borders */
+  --color-text: #3d4250;       /* body copy */
+  --color-muted: #6b7080;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-serif bg-white text-text antialiased;
+    font-size: 1.1875rem;  /* 19px: Garamond reads small */
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink font-normal;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+  ::selection { background: #e9dcc0; }
+}
+
+/* Spaced uppercase label (nav, eyebrows, buttons) */
+@utility label {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  font-weight: 400;
+}
+
+/* Short brass hairline under headings */
+.rule {
+  @apply block h-px w-16 bg-brass;
+}
+.rule-wide {
+  @apply block h-px w-full bg-brass/70;
+}
+
+.btn {
+  @apply label inline-flex items-center gap-3 border border-ink bg-ink px-7 py-3.5 text-white transition-colors;
+}
+.btn:hover { @apply bg-transparent text-ink; }
+.btn-light {
+  @apply label inline-flex items-center gap-3 border border-white/70 px-7 py-3.5 text-white transition-colors;
+}
+.btn-light:hover { @apply bg-white text-ink; }
+
+/* Long-form practice content */
+.prose-firm p { @apply mb-5; }
