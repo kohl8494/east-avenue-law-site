@@ -17,7 +17,7 @@ export const site = {
   formspreeId: 'mzegpvol',
   // DRAFT, adapted from the kohl.law notice. Rule 1.18 sentence added at John's request (2026-12-04).
   contactNotice: [
-    'Submitting this form does not create an attorney-client relationship with East Avenue Law. The firm will represent you only if we both sign a written engagement agreement.',
+    'Submitting this form does not create an attorney-client relationship with East Avenue Law. The firm will represent you only if you sign a written engagement agreement with the firm.',
     'Information you send through this form will not be treated as confidential and will not prevent East Avenue Law from representing anyone else, including someone whose interests are adverse to yours.',
     'Please provide only your contact information and a brief, general description of the help you’re seeking. Do not include confidential or sensitive information or send documents through this form.',
     'If you have a filing deadline, hearing date, or other urgent matter, please seek legal assistance promptly. Do not wait for a response to this form.',

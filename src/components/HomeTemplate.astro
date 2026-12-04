@@ -56,10 +56,12 @@ const mapQuery = mapLoc ? encodeURIComponent(`${mapLoc.address}`) : '';
     <div class="relative -top-10 bg-white px-8 py-10 shadow-[0_20px_50px_-30px_rgba(15,29,56,0.45)] md:-top-14 md:px-14 md:py-12">
       <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <p class="text-[1.45rem] leading-snug text-ink md:text-[1.75rem]">“Legal Excellence.” As a boutique, we deliver refined services to clients that matter.</p>
-          <span class="rule-wide mt-6 max-w-md"></span>
+          <p class="label mb-3 text-brass">The Firm</p>
+          <h2 class="text-[2.4rem] italic leading-tight text-ink md:text-[3rem]">Legal Excellence</h2>
+          <p class="mt-2 text-[1.2rem] italic text-muted md:text-[1.35rem]">A boutique practice with refined, personal service for every client.</p>
+          <span class="mt-6 block h-px w-16 bg-brass"></span>
         </div>
-        <a href={site.phoneHref} class="label whitespace-nowrap text-ink hover:text-brass">Call us now &nbsp;<span class="font-serif text-[1.5rem] normal-case tracking-normal">{site.phone}</span></a>
+        <a href={site.phoneHref} class="label whitespace-nowrap text-ink hover:text-brass">Call now &nbsp;<span class="font-serif text-[1.5rem] normal-case tracking-normal">{site.phone}</span></a>
       </div>
     </div>
   </div>
@@ -69,7 +71,7 @@ const mapQuery = mapLoc ? encodeURIComponent(`${mapLoc.address}`) : '';
     <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="label mb-4 text-brass">Practice</p>
-        <h2 class="text-[2.3rem] md:text-[2.8rem]">How we help</h2>
+        <h2 class="text-[2.3rem] md:text-[2.8rem]">Areas of practice</h2>
       </div>
     </div>
     <div class="grid gap-px bg-line md:grid-cols-3">
