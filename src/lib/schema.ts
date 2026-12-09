@@ -49,6 +49,7 @@ export function buildSchema(page: PageInfo) {
     '@type': ['LegalService', 'Organization'],
     '@id': ORG_ID,
     name: site.name,
+    legalName: site.legalName,
         url: `${base}/`,
     logo,
     image: { '@id': `${base}/#logo` },

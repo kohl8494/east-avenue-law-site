@@ -37,6 +37,7 @@ import { site, offices, practiceAreas, advertisingNotice } from '../data/site';
   <div class="border-t border-white/10">
     <div class="mx-auto max-w-[1240px] space-y-2 px-5 py-8 text-[0.85rem] leading-relaxed text-white/50 md:px-8">
       {advertisingNotice.map((p) => <p>{p}</p>)}
+      <p>{site.name} is a DBA of {site.legalName}.</p>
       <p class="label pt-3 !text-[0.66rem] text-white/45">&copy; {site.copyrightYear} {site.name}</p>
     </div>
   </div>
