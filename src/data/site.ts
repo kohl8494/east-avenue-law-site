@@ -3,6 +3,8 @@
 export const site = {
   name: 'East Avenue Law',
   attorney: 'John M. Kohl III',
+  // Registered entity; East Avenue Law is its assumed business name (DBA).
+  legalName: 'The Law Office of John M. Kohl III, PLLC',
   url: 'https://eastavenue.law',
   tagline: 'Counsel and advocacy for businesses.',
   phone: '(208) 910-2377',
