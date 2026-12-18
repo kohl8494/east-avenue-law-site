@@ -13,7 +13,10 @@ import { site } from '../data/site';
     <div class="md:justify-self-end">
       <a href={site.phoneHref} class="block font-serif text-[2rem] text-white hover:text-brass-light">{site.phone}</a>
       <p class="mb-7 text-white/70">{site.hours}</p>
-      <a href="/contact/" class="btn-light">Contact the firm <span aria-hidden="true">&rarr;</span></a>
+      <div class="flex flex-wrap gap-4">
+        <a href="/schedule/" class="btn-light">Schedule online <span aria-hidden="true">&rarr;</span></a>
+        <a href="/contact/" class="label inline-flex items-center py-3.5 text-white/80 underline-offset-4 hover:text-brass-light hover:underline">Contact the firm</a>
+      </div>
     </div>
   </div>
 </section>

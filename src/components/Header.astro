@@ -9,6 +9,7 @@ const isActive = (href: string) => path === href;
     <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-2 md:px-8">
       <p class="label hidden !text-[0.68rem] sm:block">Sun Valley &middot; Boise &middot; Coeur d’Alene</p>
       <div class="label flex gap-6 !text-[0.68rem]">
+        <a href="/schedule/" class="hover:text-brass-light">Schedule online</a>
         <a href={site.phoneHref} class="hover:text-brass-light">{site.phone}</a>
         <a href={`mailto:${site.email}`} class="hidden hover:text-brass-light sm:inline">{site.email}</a>
       </div>
