@@ -15,6 +15,7 @@ See also @AGENTS.md (Astro's own agent notes).
 - `src/content/practice/*.md`: the three practice pages. Filename = URL slug. Rendered by `src/pages/[practice].astro`.
 - `src/components/HomeTemplate.astro`: homepage and city pages (`ketchum`, `coeur-dalene`, `boise-business-attorney`).
 - `src/pages/about.astro`, `src/pages/contact.astro`
+- `src/scripts/campaign.ts`: campaign links (`?c=code` or `?utm_campaign=code`) add a hidden `campaign` field to the forms, which the firm's CRM reads from the form email. Loaded by `Layout.astro`.
 - `src/assets/`: images (Astro converts them to WebP at build time). `public/logo.png` is the original logo (used in structured data).
 
 ## Design rules
