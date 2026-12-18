@@ -24,6 +24,15 @@ export const site = {
     'Please provide only your contact information and a brief, general description of the help you’re seeking. Do not include confidential or sensitive information or send documents through this form.',
     'If you have a filing deadline, hearing date, or other urgent matter, please seek legal assistance promptly. Do not wait for a response to this form.',
   ].join('\n\n'),
+  // Microsoft Bookings page (2-day minimum lead time is set in Bookings, not here).
+  // Shown on /schedule/ in a frame, with a direct link as a fallback.
+  bookingUrl: 'https://bookings.cloud.microsoft/book/EastAvenueLaw1@kohl.law/?ismsaljsauthenabled',
+  // DRAFT, adapted from contactNotice for the booking form (Rule 1.18).
+  bookingNotice: [
+    'Booking a consultation does not create an attorney-client relationship with East Avenue Law. The firm will represent you only if you sign a written engagement agreement with the firm.',
+    'Information you enter when booking will not be treated as confidential and will not prevent East Avenue Law from representing anyone else, including someone whose interests are adverse to yours. Please provide only your contact information and a brief, general description of the help you’re seeking.',
+    'If you have a filing deadline, hearing date, or other urgent matter, please call the office rather than waiting for a scheduled consultation.',
+  ],
   mailing: {
     label: 'Sun Valley Office',
     lines: ['220 East Avenue #171', 'Ketchum, Idaho 83340'],

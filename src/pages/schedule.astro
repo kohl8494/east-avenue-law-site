@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { site } from '../data/site';
+---
+<Layout
+  title="Schedule a Consultation | East Avenue Law"
+  description="Schedule a consultation with East Avenue Law online. Business law, commercial litigation, and intellectual property counsel in Idaho."
+  pageName="Schedule"
+>
+  <PageBanner eyebrow="Schedule online" title="Schedule a consultation" />
+
+  <section class="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-20">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr] md:gap-20">
+      <div>
+        <p class="text-[1.15rem] leading-relaxed">
+          Choose a time below. Appointments can be booked at least two days ahead. For anything sooner, call{' '}
+          <a href={site.phoneHref} class="whitespace-nowrap underline decoration-brass underline-offset-4 hover:text-brass">{site.phone}</a>.
+        </p>
+      </div>
+      <div class="space-y-2 border-l-2 border-brass pl-5 text-[0.92rem] leading-relaxed text-muted">
+        {site.bookingNotice.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+
+    <div class="mt-12 border border-line bg-white">
+      <iframe
+        src={site.bookingUrl}
+        title="Book a consultation with East Avenue Law"
+        loading="lazy"
+        class="block h-[1500px] w-full border-0 md:h-[1250px]"
+      ></iframe>
+    </div>
+    <p class="mt-5 text-muted">
+      Booking page not showing?
+      <a href={site.bookingUrl} target="_blank" rel="noopener" class="underline decoration-brass underline-offset-4 hover:text-brass">Open it in a new tab</a>.
+    </p>
+  </section>
+</Layout>
