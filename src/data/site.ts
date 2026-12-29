@@ -2,8 +2,8 @@
 
 export const site = {
   name: 'East Avenue Law',
-  attorney: 'John M. Kohl III',
   // Registered entity; East Avenue Law is its assumed business name (DBA).
+  // Used ONLY in the footer disclosure below: the site is otherwise branded as the firm alone.
   legalName: 'The Law Office of John M. Kohl III, PLLC',
   url: 'https://eastavenue.law',
   tagline: 'Counsel and advocacy for businesses.',
@@ -17,7 +17,7 @@ export const site = {
   // Contact form (Formspree). Paste the form ID from formspree.io, e.g. 'xyzabcde'.
   // Empty = form not connected yet (the page shows phone/email instead).
   formspreeId: 'mzegpvol',
-  // DRAFT, adapted from the kohl.law notice. Rule 1.18 sentence added at John's request (2026-12-04).
+  // DRAFT, adapted from the kohl.law notice. Rule 1.18 sentence added (2026-12-04).
   contactNotice: [
     'Submitting this form does not create an attorney-client relationship with East Avenue Law. The firm will represent you only if you sign a written engagement agreement with the firm.',
     'Information you send through this form will not be treated as confidential and will not prevent East Avenue Law from representing anyone else, including someone whose interests are adverse to yours.',
@@ -75,7 +75,7 @@ export type OfficeKey = (typeof offices)[number]['key'];
 // Footer notice. DRAFT wording pending attorney review (Idaho RPC 7.2(d) asks for a
 // responsible lawyer or firm and an office address).
 export const advertisingNotice = [
-  `Attorney Advertising. This website is a communication about legal services from ${site.name}. ${site.attorney}, ${site.mailing.lines.join(', ')}, is the lawyer responsible for its content.`,
+  `Attorney Advertising. This website is a communication about legal services from ${site.name}, ${site.mailing.lines.join(', ')}, which is responsible for its content. ${site.name} is a DBA of ${site.legalName}.`,
   'The information on this website is general in nature and is not legal advice. Viewing this website or contacting the firm does not create an attorney-client relationship. Every matter is different, and nothing on this website is a promise or guarantee of any outcome.',
 ];
 

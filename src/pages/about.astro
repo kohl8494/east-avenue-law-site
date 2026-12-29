@@ -2,14 +2,8 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import ContactCta from '../components/ContactCta.astro';
-import portrait from '../assets/john-about.jpg';
-import stearman from '../assets/stearman.webp';
+import books from '../assets/law-books.jpg';
 
-const education = [
-  'New York University School of Law, LL.M.',
-  'The George Washington University Law School, J.D.',
-  'NYU Leonard N. Stern School of Business, Advanced Professional Certificate in Law & Business',
-];
 const admissions = [
   'Idaho',
   'United States District Court for the District of Idaho',
@@ -18,56 +12,37 @@ const admissions = [
   'District of Columbia',
   'United States Tax Court',
 ];
-const experience = [
-  'Sycamore Partners’ take private of Walgreens',
-  'Hershey Company’s acquisition of Dot’s Pretzels',
-  'Brookfield Capital Partners’ purchase of DexKo Global Inc. (Dexter Axle Company)',
-  'Apollo’s take private of Univar Inc.',
-  'Bonaccord Capital Partners’ minority investment in VGM Partners',
-];
 const practice = ['Contract', 'Business Disputes', 'Intellectual Property', 'General Counsel'];
 ---
 <Layout
-  title="About John M. Kohl III | East Avenue Law"
+  title="About the Firm | East Avenue Law"
   description="Learn about East Avenue Law, a boutique law firm providing experienced legal counsel in business litigation, commercial transactions, and intellectual property."
   pageName="About"
 >
   <section class="bg-stone">
     <div class="mx-auto grid max-w-[1240px] items-end gap-12 px-5 pt-16 md:grid-cols-[1.3fr_1fr] md:gap-16 md:px-8 md:pt-20">
       <div class="pb-12 md:pb-20">
-        <p class="label mb-5 text-brass">Founder</p>
-        <h1 class="text-[2.8rem] md:text-[3.8rem]">John M. Kohl III</h1>
+        <p class="label mb-5 text-brass">About</p>
+        <h1 class="text-[2.8rem] md:text-[3.8rem]">East Avenue Law</h1>
         <span class="rule mt-7 mb-8"></span>
-        <p class="max-w-xl text-[1.45rem] leading-snug text-ink md:text-[1.65rem]">Every client works directly with John, from first call to final resolution.</p>
+        <p class="max-w-xl text-[1.45rem] leading-snug text-ink md:text-[1.65rem]">One attorney handles every matter, from first call to final resolution.</p>
       </div>
-      <Image quality={90} src={portrait} alt="John M. Kohl III" widths={[480, 900]} sizes="(min-width: 768px) 440px, 100vw" loading="eager" class="aspect-[4/5] w-full object-cover object-top md:max-w-[440px] md:justify-self-end" />
+      <Image quality={90} src={books} alt="Bound law reports on library shelves" widths={[480, 900]} sizes="(min-width: 768px) 440px, 100vw" loading="eager" class="aspect-[4/5] w-full object-cover object-top md:max-w-[440px] md:justify-self-end" />
     </div>
   </section>
 
   <section class="mx-auto grid max-w-[1240px] gap-14 px-5 py-20 md:grid-cols-[1.6fr_1fr] md:gap-20 md:px-8 md:py-24">
     <div class="space-y-6">
-      <p class="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-ink">John began his career in New York City, where he worked in mergers and acquisitions and complex corporate transactions. His work involved acquisitions and dispositions of public and private companies, take-private transactions, private equity investments, and sophisticated corporate restructurings. After developing that technical foundation in one of the world’s leading legal and financial markets, John relocated to Sun Valley, Idaho, and founded his own practice.</p>
-      <p>That experience informs every aspect of his work today. John brings a transactional lawyer’s understanding of business structure, incentives, capital, and risk to litigation and dispute resolution, allowing him to see beyond the immediate dispute and develop strategies with the client’s broader business objectives in mind.</p>
-      <p>East Avenue Law was built around a simple premise: sophisticated legal representation should be accessible, efficient, and personal. John embraces virtual practice as a way to provide clients with greater flexibility without compromising the attorney-client relationship. Clients are welcome to meet with him personally in Sun Valley or work with him remotely from anywhere in the region.</p>
-      <p>An avid aviator, John also takes advantage of private aviation to serve clients throughout Idaho and Washington. This allows East Avenue Law to maintain the personal service of a boutique firm while serving clients across a broad geographic area.</p>
-      <figure class="pt-6">
-        <Image quality={90} src={stearman} alt="John M. Kohl III with a Stearman biplane" widths={[640, 1300]} sizes="(min-width: 768px) 640px, 100vw" class="aspect-[4/3] w-full object-cover" />
-      </figure>
+      <p class="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-ink">East Avenue Law is a solo law practice based in Sun Valley, Idaho, representing businesses and individuals in business litigation, commercial transactions, and intellectual property matters throughout Idaho and Washington.</p>
+      <p>The practice draws on experience with mergers and acquisitions and complex corporate transactions, including acquisitions and dispositions of public and private companies, take-private transactions, private equity investments, and corporate restructurings. That experience brings a transactional understanding of business structure, incentives, capital, and risk to litigation and dispute resolution, making it possible to see beyond the immediate dispute and develop strategies with the client’s broader business objectives in mind.</p>
+      <p>East Avenue Law was built around a simple premise: sophisticated legal representation should be accessible, efficient, and personal. Virtual practice gives clients greater flexibility without compromising the attorney-client relationship. Clients are welcome to meet in person in Sun Valley or work remotely from anywhere in the region.</p>
     </div>
 
     <aside class="space-y-10 md:border-l md:border-line md:pl-12">
       <div>
-        <p class="label mb-4 text-brass">Education</p>
-        <ul class="space-y-2">{education.map((e) => <li class="text-ink">{e}</li>)}</ul>
-      </div>
-      <div>
         <p class="label mb-4 text-brass">Admissions</p>
+        <p class="mb-3 text-ink">The firm’s attorney is admitted in:</p>
         <ul class="space-y-1.5">{admissions.map((e) => <li>{e}</li>)}</ul>
-      </div>
-      <div>
-        <p class="label mb-4 text-brass">Selected Experience</p>
-        <p class="mb-3 text-ink">PricewaterhouseCoopers</p>
-        <ul class="space-y-3 text-[1.05rem]">{experience.map((e) => <li class="border-l border-brass/60 pl-4">Experience with {e}</li>)}</ul>
       </div>
       <div>
         <p class="label mb-4 text-brass">Practice Areas</p>
