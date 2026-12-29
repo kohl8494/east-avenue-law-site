@@ -22,6 +22,10 @@ Conflicts among business owners can threaten a company’s financial stability, 
 
 The litigation practice addresses commercial fraud, misrepresentation, tortious interference, conversion, breach of fiduciary duty, and other forms of business misconduct. Depending on the circumstances, representation may involve pursuing or defending claims for monetary damages, injunctive relief, declaratory judgments, constructive trusts, and other equitable remedies.
 
+### Commercial Evictions & Lease Disputes
+
+East Avenue Law represents commercial landlords and business tenants in Idaho commercial evictions, also known as unlawful detainer actions, and related lease disputes. Representation includes reviewing the lease and any notice and cure provisions, preparing or responding to default notices, negotiating payment terms or a surrender of the premises, and litigating claims for possession, unpaid rent, and damages involving office, retail, industrial, and other business property.
+
 ### Dispute Resolution & Litigation Strategy
 
 Effective litigation requires more than aggressive advocacy; it demands an understanding of the commercial interests at stake. East Avenue Law evaluates the merits, risks, costs, and available remedies in each dispute to develop a litigation strategy tailored to the client’s objectives. Whether through negotiation, mediation, arbitration, or courtroom litigation, the focus remains on protecting the client’s position and achieving a commercially meaningful resolution.
