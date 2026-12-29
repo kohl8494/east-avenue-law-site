@@ -19,10 +19,11 @@ const others = practiceAreas.filter((p) => p.href !== `/${page.id}/`);
 <Layout title={d.seoTitle} description={d.description} pageName={d.title}>
   <PageBanner eyebrow="Practice Area" title={d.title} numeral={d.numeral} />
 
-  <section class="mx-auto grid max-w-[1240px] gap-12 px-5 py-16 md:grid-cols-[1.5fr_1fr] md:gap-16 md:px-8 md:py-24">
+  <!-- Landscape photos get a wider column, with the text centered beside them, so neither side leaves a gap -->
+  <section class:list={['mx-auto grid max-w-[1240px] gap-12 px-5 py-16 md:gap-16 md:px-8', landscape ? 'md:grid-cols-[1.15fr_1fr] md:items-center md:py-20' : 'md:grid-cols-[1.5fr_1fr] md:py-24']}>
     <p class="text-[1.45rem] leading-[1.55] text-ink md:text-[1.7rem]">{d.lede}</p>
     <div class="relative">
-      <Image quality={90} src={d.image} alt={d.imageAlt} widths={[480, 860]} sizes="(min-width: 768px) 420px, 100vw" class={`w-full object-cover grayscale-[15%] ${landscape ? 'aspect-[3/2]' : 'aspect-[4/5]'}`} />
+      <Image quality={90} src={d.image} alt={d.imageAlt} widths={landscape ? [560, 1120] : [480, 860]} sizes={`(min-width: 768px) ${landscape ? 520 : 420}px, 100vw`} class={`w-full object-cover grayscale-[15%] ${landscape ? 'aspect-[3/2]' : 'aspect-[4/5]'}`} />
       <span aria-hidden="true" class="absolute -bottom-4 -left-4 -z-10 h-full w-full border border-brass"></span>
     </div>
   </section>
