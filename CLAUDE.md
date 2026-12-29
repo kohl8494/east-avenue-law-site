@@ -20,7 +20,7 @@ See also @AGENTS.md (Astro's own agent notes).
 
 ## Brand rule
 - The site presents East Avenue Law as a firm brand only. Do not name or picture the attorney in text, alt text, metadata, structured data or image filenames. The one exception is the registered entity name in the footer disclosure (`site.legalName`).
-- It is a solo practice: no "we/us/our", and nothing that suggests more than one lawyer (Idaho RPC 7.1, 7.5(d)). Use "the firm" or "the practice".
+- It is a solo practice: no "we/us/our", and nothing that suggests more than one lawyer (Idaho RPC 7.1, 7.5(d)). Use "the firm" or "the practice". The site does not state that it is a solo practice (John's choice, 2026-12-29), so keep the wording singular.
 - Do not present deals or experience from before the firm as the firm's own matters.
 
 ## Design rules
