@@ -5,8 +5,8 @@ seoTitle: Idaho Business Law & Transactions Attorney | East Avenue Law
 description: Business law attorney advising on commercial contracts, mergers and acquisitions, business formation, transactions, and corporate legal matters in Idaho.
 numeral: II
 lede: East Avenue Law advises businesses, owners, and entrepreneurs on the legal issues arising throughout the life of a business, from formation and initial investment to complex commercial transactions, acquisitions, and ownership transitions. The practice emphasizes carefully structured agreements, effective contract negotiations, risk management, and the protection of clients’ long-term commercial interests.
-image: ../../assets/boise-skyline.jpg
-imageAlt: Downtown Boise skyline and foothills
+image: ../../assets/john-business.jpg
+imageAlt: John M. Kohl III
 order: 2
 ---
 

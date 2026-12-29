@@ -5,8 +5,8 @@ seoTitle: Idaho Intellectual Property Attorney | East Avenue Law
 description: Idaho intellectual property attorney handling trademark disputes, copyright infringement, trade secrets, IP licensing, and intellectual property litigation
 numeral: III
 lede: East Avenue Law advises businesses, entrepreneurs, and creators on the protection, commercialization, and enforcement of intellectual property rights. The practice addresses trademarks, copyrights, trade secrets, licensing arrangements, and disputes involving proprietary information and other valuable intangible assets.
-image: ../../assets/desk-lamp.jpg
-imageAlt: Glass desk lamp with a glowing filament bulb
+image: ../../assets/john-ip.png
+imageAlt: John M. Kohl III
 order: 3
 ---
 

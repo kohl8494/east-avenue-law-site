@@ -49,6 +49,7 @@ export function buildSchema(page: PageInfo) {
     '@type': ['LegalService', 'Organization'],
     '@id': ORG_ID,
     name: site.name,
+    legalName: site.legalName,
         url: `${base}/`,
     logo,
     image: { '@id': `${base}/#logo` },
@@ -61,6 +62,7 @@ export function buildSchema(page: PageInfo) {
       { '@type': 'State', name: 'Washington' },
     ],
     knowsAbout: ['Business litigation', 'Commercial transactions', 'Mergers and acquisitions', 'Intellectual property'],
+    founder: { '@type': 'Person', name: 'John M. Kohl III', jobTitle: 'Attorney' },
     department: offices
       .filter((o) => o.key !== main.key)
       .map((o) => ({

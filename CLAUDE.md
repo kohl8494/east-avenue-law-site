@@ -1,6 +1,6 @@
 # eastavenue.law: Astro site
 
-Replacement for the WordPress site at https://eastavenue.law (East Avenue Law; business law, litigation and IP in Idaho). URLs match the WordPress slugs to preserve SEO.
+Replacement for the WordPress site at https://eastavenue.law (East Avenue Law, John M. Kohl III; business law, litigation and IP in Idaho). URLs match the WordPress slugs to preserve SEO.
 
 See also @AGENTS.md (Astro's own agent notes).
 
@@ -17,11 +17,6 @@ See also @AGENTS.md (Astro's own agent notes).
 - `src/pages/about.astro`, `src/pages/contact.astro`
 - `src/scripts/campaign.ts`: campaign links (`?c=code` or `?utm_campaign=code`) add a hidden `campaign` field to the forms, which the firm's CRM reads from the form email. Loaded by `Layout.astro`.
 - `src/assets/`: images (Astro converts them to WebP at build time). `public/logo.png` is the original logo (used in structured data).
-
-## Brand rule
-- The site presents East Avenue Law as a firm brand only. Do not name or picture the attorney in text, alt text, metadata, structured data or image filenames. The one exception is the registered entity name in the footer disclosure (`site.legalName`).
-- It is a solo practice: no "we/us/our", and nothing that suggests more than one lawyer (Idaho RPC 7.1, 7.5(d)). Use "the firm" or "the practice". The site does not state that it is a solo practice (John's choice, 2026-12-29), so keep the wording singular.
-- Do not present deals or experience from before the firm as the firm's own matters.
 
 ## Design rules
 - Must look clearly different from kohl.law (which uses warm paper, burgundy and Goudy). Inspiration: the restrained feel of clarelocke.com, not its branding.

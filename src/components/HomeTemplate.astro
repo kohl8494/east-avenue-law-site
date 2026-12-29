@@ -2,10 +2,11 @@
 // Shared layout for the homepage and the city pages (/ketchum/, /coeur-dalene/,
 // /boise-business-attorney/). Pages pass their own wording where it differs.
 import { Image } from 'astro:assets';
-import hero from '../assets/hero-window.jpg';
-const heroAlt = 'Floor-to-ceiling windows overlooking downtown Boise and the foothills';
-const heroPosition = '60% 60%';
-import aboutPhoto from '../assets/office-tower.jpg';
+import hero from '../assets/hero-stacks.jpg';
+const heroAlt = 'John M. Kohl III in the stacks of a law library';
+const heroPosition = '55% 35%';
+import portrait from '../assets/john-portrait.png';
+import signature from '../assets/signature.png';
 import ContactCta from './ContactCta.astro';
 import { practiceAreas, offices, site, type OfficeKey } from '../data/site';
 
@@ -26,7 +27,7 @@ const { heroEyebrow, heroTitle, heroText, practiceText = {}, aboutText, local, m
 const mapLoc = mapOffice ? offices.find((o) => o.key === mapOffice) : undefined;
 const mapQuery = mapLoc ? encodeURIComponent(`${mapLoc.address}`) : '';
 ---
-<!-- Hero: navy text panel (left) beside a full-height photo (right) -->
+<!-- Hero: navy text panel (left) beside a full-height portrait photo (right) -->
 <section class="relative isolate bg-ink md:grid md:min-h-[660px] md:grid-cols-2">
   <div class="relative md:order-2">
     <Image
@@ -96,18 +97,19 @@ const mapQuery = mapLoc ? encodeURIComponent(`${mapLoc.address}`) : '';
 <!-- About -->
 <section class="mx-auto grid max-w-[1240px] items-center gap-14 px-5 py-20 md:grid-cols-[1fr_1.25fr] md:gap-20 md:px-8 md:py-28">
   <div class="relative mx-auto w-full max-w-[460px]">
-    <Image quality={90} src={aboutPhoto} alt="Office buildings in downtown Boise with the foothills beyond" widths={[460, 920]} sizes="(min-width: 768px) 460px, 100vw" class="aspect-[4/5] w-full object-cover" />
+    <Image quality={90} src={portrait} alt="John M. Kohl III" widths={[460, 920]} sizes="(min-width: 768px) 460px, 100vw" class="aspect-[4/5] w-full object-cover" />
     <span aria-hidden="true" class="absolute -right-4 -top-4 -z-10 h-full w-full border border-brass"></span>
   </div>
   <div>
-    <p class="label mb-4 text-brass">About</p>
-    <h2 class="text-[2.3rem] md:text-[2.8rem]">East Avenue Law</h2>
+    <p class="label mb-4 text-brass">The Founder</p>
+    <h2 class="text-[2.3rem] md:text-[2.8rem]">John M. Kohl III</h2>
     <span class="rule mt-6 mb-8"></span>
     <div class="space-y-5">
       {aboutText.map((t) => <p>{t}</p>)}
     </div>
-    <div class="mt-10">
-      <a href="/about/" class="btn">About the firm <span aria-hidden="true">&rarr;</span></a>
+    <div class="mt-10 flex flex-wrap items-center gap-8">
+      <Image quality={90} src={signature} alt="Signature of John M. Kohl III" widths={[320, 640]} sizes="220px" class="h-auto w-[200px] opacity-80" />
+      <a href="/about/" class="btn">About John <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
