@@ -12,8 +12,6 @@ export const site = {
   phoneSchema: '+1-208-910-2377',
   email: 'info@eastavenue.law',
   hours: 'Monday–Saturday, 8 a.m.–6 p.m.',
-  // Matches the WordPress footer ("COPYRIGHTS 2018"). TODO(confirm): keep 2018 or use the current year?
-  copyrightYear: 2018,
   // Contact form (Formspree). Paste the form ID from formspree.io, e.g. 'xyzabcde'.
   // Empty = form not connected yet (the page shows phone/email instead).
   formspreeId: 'mzegpvol',
