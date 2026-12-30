@@ -5,8 +5,8 @@ seoTitle: Idaho Business Litigation Attorney | East Avenue Law
 description: Idaho business litigation attorney handling contract disputes, partnership conflicts, commercial litigation, fraud claims, and other civil disputes.
 numeral: I
 lede: East Avenue Law represents businesses and individuals in civil litigation, commercial disputes, and contested business matters. The firm’s litigation practice combines rigorous legal analysis with decisive advocacy to enforce contractual rights, pursue meaningful remedies, and protect the client’s business interests.
-image: ../../assets/john-litigation.png
-imageAlt: John M. Kohl III
+image: ../../assets/courthouse.jpg
+imageAlt: Facade of the Ada County Courthouse in Boise
 order: 1
 ---
 
